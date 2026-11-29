@@ -59,6 +59,7 @@ export class ProcedureController {
   }
 
 
+  @Roles('ADMIN', 'VET', 'RECEP')
   @Get()
   @ApiOperation({
     summary: 'Lista procedimentos',
@@ -102,6 +103,7 @@ export class ProcedureController {
     return this.procedureService.addExtraNote(id, dto);
   } 
 
+  @Roles('ADMIN', 'VET', 'RECEP')
   @Get(':id')
   @ApiOperation({
     summary: 'Busca um procedimento pelo ID',
