@@ -2,6 +2,7 @@ import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
 import { VetCreateInput, VetUpdateInput } from "../generated/prisma/models";
 import { Prisma } from "../generated/prisma/client";
+import { UserStatus } from "../generated/prisma/enums";
 
 
 const withUser = { user: true } satisfies Prisma.VetInclude;
@@ -18,11 +19,12 @@ export class VetsRepository{
     return await this.prisma.vet.create({data, include: withUser});
   }
 
-  async search(search: string | undefined, page: number) {
+  async search(search: string | undefined, page: number, status?: UserStatus[]) {
     const term = search?.trim();
 
     const where: Prisma.VetWhereInput = {
       deletedAt: null,
+      ...(status?.length ? { user: { status: { in: status } } } : {}),
       ...(term && {
         OR: [
           { cpf: { contains: term, mode: 'insensitive' } },

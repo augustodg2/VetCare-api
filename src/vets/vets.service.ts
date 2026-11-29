@@ -34,8 +34,8 @@ export class VetsService {
     const vet = await this.vetsRepository.create(newData)
     return plainToInstance(ResponseVetsDto, vet, {excludeExtraneousValues: true}) ;
   }
-  async list({ search, page }: ListVetsQueryDto) {
-    const { data, ...pagination } = await this.vetsRepository.search(search, page);
+  async list({ search, page, status }: ListVetsQueryDto) {
+    const { data, ...pagination } = await this.vetsRepository.search(search, page, status);
 
     return {
       ...pagination,

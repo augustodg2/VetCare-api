@@ -60,13 +60,14 @@ export class VetsController {
   @ApiOperation({
     summary: 'Listar veterinários',
     description:
-      'Lista veterinários ativos com busca opcional e paginação. Apenas ADMIN.',
+      'Lista veterinários com busca opcional, filtro pelo status do usuário e paginação.',
   })
   @ApiOkResponse({
     description: 'Lista de veterinários retornada com sucesso',
     type: ResponseVetsDto,
     isArray: true,
   })
+  @Roles('ADMIN', 'RECEP', 'VET')
   @Get()
   lists(@Query() query: ListVetsQueryDto) {
     return this.vetsService.list(query);
